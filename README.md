@@ -7,13 +7,13 @@ This project demonstrates an end-to-end ETL data pipeline built using PySpark, S
 The pipeline processes e-commerce data from multiple source tables and transforms it through Bronze, Silver, and Gold layers, ensuring data quality and generating meaningful business insights.
 
 🏗️ Architecture
-Source Tables
-   ↓
-Bronze Layer (Raw Data)
-   ↓
-Silver Layer (Clean + Validated Data)
-   ↓
-Gold Layer (Aggregated Insights)
+1.Source Tables
+   
+2.Bronze Layer (Raw Data)
+   
+3.Silver Layer (Clean + Validated Data)
+   
+4.Gold Layer (Aggregated Insights)
 📂 Tech Stack
 Databricks (Community Edition)
 PySpark
@@ -25,41 +25,41 @@ GitHub (Version Control)
 Two main source tables:
 
 1. Customers
-Customer_ID
-Name
-City
+--Customer_ID
+--Name
+--City
 2. Orders
-Order_ID
-Customer_ID
-Order_Date
-Amount
+--Order_ID
+--Customer_ID
+--Order_Date
+--Amount
 🥉 Bronze Layer (Raw Data)
-Data is ingested from source tables without transformation
-Stored as raw tables:
-bronze_table_customers
-bronze_table_orders
+-Data is ingested from source tables without transformation
+-Stored as raw tables:
+-bronze_table_customers
+-bronze_table_orders
 🥈 Silver Layer (Clean + Validated Data)
 🔹 Transformations:
-Applied Data Quality (DQ) rules
-Removed invalid records
+   -Applied Data Quality (DQ) rules
+   -Removed invalid records
 
 ✅ DQ Rules Applied:
-Amount should not be NULL
-Amount > 0
+   -Amount should not be NULL
+   -Amount > 0
 Customer fields should not be NULL
 📌 Outputs:
-silver_customer_orders (valid data)
-quarantine_orders (invalid records)
-quarantine_customers (invalid records)
+--silver_customer_orders (valid data)
+--quarantine_orders (invalid records)
+--quarantine_customers (invalid records)
 🥇 Gold Layer (Business Insights)
 🔹 Gold Tables Created:
 1. Gold Orders
-Total Orders
-Total sales
-Average Sales
-Average Order Value
+--Total Orders
+--Total sales
+--Average Sales
+--Average Order Value
 2. Gold Customers
-Total Customer per id in a City
+--Total Customer per id in a City
 
 🧠 Key Features
 
